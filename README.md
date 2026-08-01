@@ -84,16 +84,14 @@ chmod +x ~/wk-cli/wk
 
 ### 2-3. 設定ファイルの作成
 
-`~/wk-cli` ディレクトリ内に `config.yaml` を作成し、ご自身の環境に合わせてパスを設定します。
+`~/wk-cli` ディレクトリ内に `.env` を作成し、ご自身の環境に合わせてパスを設定します。
 
-```yaml
-# ~/wk-cli/config.yaml
-vault:  # ディレクトリパス
-daily: Daily
-notes: Notes
-templates: Templates
-chat_webhook_url:  # Webhook URL (空の場合はスキップされます)
-
+```
+VAULT=
+DAILY=Daily
+NOTES=Notes
+TEMPLATES=Templates
+CHAT_WEBHOOK_URL=
 ```
 
 ### 2-4. PATHを通す (fishシェルの場合)
@@ -113,8 +111,10 @@ fish_add_path ~/tool/wk-cli
 
 ### 📝 Memo（作業ログの記録）
 
+サブコマンドを省略して直接テキストを渡した場合、自動的に memo として処理されます。
 デイリーノートの `## Memo` セクションに、タイムスタンプ付きで作業ログを追記します。
 Webhook URLが設定されている場合は、同時にチャットツールへも送信されます。
+明示的にサブコマンドを指定することも可能です。
 
 ```bash
 wk memo "Terraform apply開始"
@@ -123,6 +123,11 @@ wk memo "Terraform apply開始"
 
 *(結果のイメージ)*
 `14:44 Terraform apply開始`
+
+### 💬 インタラクティブモード（引数なし）
+
+引数なしで wk 単体を実行すると、対話式のメニューが起動します
+
 
 ### 📓 Note（ナレッジノートの作成）
 
